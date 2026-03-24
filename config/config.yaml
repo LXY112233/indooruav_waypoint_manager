@@ -16,8 +16,8 @@ delta_T_s: 1.0
 delta_A_deg: 1.0
 
 # 订阅的里程计话题名称
-odom_topic: "/Odometry_global"
+odom_topic: "/Odometry_global_rotate"
 
 # 航点 JSON 文件的输出路径（含文件名）
 # 支持绝对路径，也可使用 ROS 的 $(find pkg) 展开后传入。
-output_path: "/home/dio/Project/Grind_One/XtDrone_Beginner/catkin_ws/src/indooruav_waypoint_manager/data/waypoints.json"
+output_path: "/home/indooruav/indooruav_ws/src/indooruav_waypoint_manager/data/waypoints.json"

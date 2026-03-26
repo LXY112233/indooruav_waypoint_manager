@@ -1,0 +1,22 @@
+<launch>
+
+  <arg name="config_file"
+       default="$(find indooruav_waypoint_manager)/config/postprocess_config.yaml"/>
+  <arg name="input_path"
+       default="$(find indooruav_waypoint_manager)/data/waypoints.json"/>
+  <arg name="output_path"
+       default="$(find indooruav_waypoint_manager)/data/waypoints_processed.json"/>
+
+  <node name="indooruav_waypoint_postprocessor"
+        pkg="indooruav_waypoint_manager"
+        type="indooruav_waypoint_postprocessor_node"
+        output="screen"
+        required="true">
+
+    <rosparam command="load" file="$(arg config_file)" />
+    <param name="input_path" value="$(arg input_path)" />
+    <param name="output_path" value="$(arg output_path)" />
+
+  </node>
+
+</launch>

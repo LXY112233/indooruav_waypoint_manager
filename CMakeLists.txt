@@ -8,12 +8,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(catkin REQUIRED COMPONENTS
   roscpp
   nav_msgs
+  roslib
 )
 
 # ── catkin 导出 ───────────────────────────────────────────────────────────────
 catkin_package(
   INCLUDE_DIRS include
-  CATKIN_DEPENDS roscpp nav_msgs
+  CATKIN_DEPENDS roscpp nav_msgs roslib
 )
 
 # ── 头文件目录 ────────────────────────────────────────────────────────────────
@@ -33,8 +34,19 @@ target_link_libraries(indooruav_waypoint_manager_node
   ${catkin_LIBRARIES}
 )
 
+add_executable(indooruav_waypoint_postprocessor_node
+  src/postprocess_main.cpp
+  src/waypoint_post_processor.cpp
+)
+
+target_link_libraries(indooruav_waypoint_postprocessor_node
+  ${catkin_LIBRARIES}
+)
+
 # ── 安装规则 ──────────────────────────────────────────────────────────────────
-install(TARGETS indooruav_waypoint_manager_node
+install(TARGETS
+  indooruav_waypoint_manager_node
+  indooruav_waypoint_postprocessor_node
   RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
 

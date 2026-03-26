@@ -5,9 +5,9 @@
 # value1 / min_distance_cm:
 # 极近点剔除阈值，单位 cm。
 # 顺序遍历航点，距离上一个保留点小于该阈值的点将被剔除。
-min_distance_cm: 10.0
+min_distance_cm: 22.0
 
 # value2 / interp_step_cm:
 # 插值步长，单位 cm。
 # 当两个保留点之间距离大于该步长时，会按不超过该步长的间隔补点。
-interp_step_cm: 5.0
+interp_step_cm: 7
